@@ -1,0 +1,43 @@
+name: Build BestClient iOS (IPA)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-ios.yml'
+      - 'scripts/ios/**'
+      - 'src/**'
+      - 'CMakeLists.txt'
+      - 'Cargo.*'
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Prepare toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          rustup target add aarch64-apple-ios
+      - name: Build device app
+        run: bash scripts/ios/cmake_ios.sh device BestClient fun.bestclient.ios Release build-ios-device
+      - name: Package and validate IPA
+        run: |
+          mkdir -p Payload artifacts
+          cp -R build-ios-device/Release-iphoneos/BestClient.app Payload/
+          APP=Payload/BestClient.app
+          test -f "$APP/BestClient"
+          test "$( /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist" )" = fun.bestclient.ios
+          lipo -verify_arch arm64 "$APP/BestClient"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          zip -qry artifacts/BestClient.ipa Payload
+          unzip -t artifacts/BestClient.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BestClient-iOS
+          path: artifacts/BestClient.ipa
+          if-no-files-found: error
