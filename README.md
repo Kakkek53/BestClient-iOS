@@ -1,13 +1,28 @@
 <div align="center">
-  <img src="BestClient-light-icon.png" alt="BestClient Light" width="180" />
-  <p>Lightweight, higher-performance version of BestClient.</p>
-
-  <p>
-    <a href="https://bestclient.fun"><img src="https://badges4noxy.vercel.app/badges/bestclient/website.svg" alt="Website"/></a>
-    <a href="https://t.me/bestddnet"><img src="https://badges4noxy.vercel.app/badges/bestclient/telegram.svg" alt="Telegram"/></a>
-    <a href="https://discord.gg/bestclient"><img src="https://badges4noxy.vercel.app/badges/bestclient/discord.svg" alt="Discord"/></a>
-  </p>
+  <img src="BestClient-light-icon.png" alt="BestClient" width="180" />
+  <h1>BestClient for iOS</h1>
+  <p>An experimental iPhone and iPad port of BestClient Light.</p>
 </div>
+
+## iOS build
+
+The port retains the BestClient Light codebase. iOS support is under development; device compatibility and individual features are not yet verified.
+
+On macOS with Xcode, CMake and Rust installed:
+
+```bash
+git submodule update --init --recursive
+rustup target add aarch64-apple-ios
+bash scripts/ios/cmake_ios.sh device BestClient fun.bestclient.ios Release build-ios-device
+```
+
+Alternatively, run **Build BestClient iOS (IPA)** in GitHub Actions and download the IPA artifact after a successful build. The artifact requires appropriate signing before installation on a standard iOS device.
+
+iOS reference: [femboypig/ddnet-ios](https://github.com/femboypig/ddnet-ios).
+
+## Upstream BestClient Light features
+
+The following documentation describes the upstream feature set, not a verified iOS compatibility list.
 
 ## About
 
