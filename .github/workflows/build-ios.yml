@@ -31,7 +31,7 @@ jobs:
           APP=Payload/BestClient.app
           test -f "$APP/BestClient"
           test "$( /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist" )" = fun.bestclient.ios
-          lipo -verify_arch arm64 "$APP/BestClient"
+          lipo "$APP/BestClient" -verify_arch arm64
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           zip -qry artifacts/BestClient.ipa Payload
