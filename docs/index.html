@@ -16,7 +16,7 @@ a:hover,summary:hover{color:#ff8268}
 :focus-visible{outline:2px solid #ace28a;outline-offset:3px}
 nav,.actions,footer,.tabs{display:flex;align-items:center;justify-content:center;gap:12px}
 nav{position:fixed;z-index:5;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;gap:3px;padding:7px 12px;border:1px solid #ffffff24;background:linear-gradient(#ffffff0c,transparent 55%),#0d0d0ec9;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px #ffffff12,0 6px 25px #0005;border-radius:40px}
-nav a,.tabs button{padding:9px 16px;font:bold 11px/1.3 Arial;letter-spacing:1px;text-transform:uppercase;color:#b1afb4;border-radius:30px;border:1px solid transparent;background:transparent;cursor:pointer}
+nav a,.tabs button{padding:9px 16px;font:bold 11px/1.3 "Montserrat Alternates",Arial;letter-spacing:1px;text-transform:uppercase;color:#b1afb4;border-radius:30px;border:1px solid transparent;background:transparent;cursor:pointer}
 [aria-current],button[aria-pressed=true]{color:white!important;background:linear-gradient(115deg,#a8db7433,#ff704022)!important;border-color:#e9db9955!important;box-shadow:0 0 16px #bde77214}
 nav svg{width:21px}
 header{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;text-align:center;padding:120px 15px 95px;isolation:isolate}
@@ -54,14 +54,57 @@ nav a,.tabs button{padding:11px 2vw;font-size:10px;letter-spacing:.3px}
 footer{gap:14px}section{padding:36px 0 64px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:.2s}}
+body{font-family:"Montserrat Alternates",-apple-system,Arial,sans-serif;overflow-x:hidden;background:transparent}
+header:before{display:none}
+#scene{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;overflow:hidden;z-index:-1;background:#000}
+#scene:before,#scene:after{content:"";position:absolute;top:-10%;bottom:-10%;left:-10%;right:-10%}
+#scene:before{background:url(screenshots/minimap_full.png) center/cover;opacity:.5;transition:opacity .5s}
+#scene.plain:before{opacity:0;animation:none}
+#scene:after{background:radial-gradient(ellipse,#000e 4%,#0007 65%,#000c)}
+#mapButton{position:absolute;bottom:26px;left:4%;border:0;background:none;color:#ccc;padding:12px;cursor:pointer}
+section{margin:8vh auto 20vh;padding:clamp(20px,4vw,48px);background:linear-gradient(130deg,#141414fa,#09090af5);border:1px solid #ffffff0c;box-shadow:0 0 60px #ff832211;border-radius:22px}
+#build,#install{max-width:820px}
+h2,h2 span{font-weight:900;font-size:clamp(27px,3.3vw,46px);color:#bfed78}
+@supports (-webkit-background-clip:text){
+ h2{background:linear-gradient(135deg,#b1ef6f,#ff8c42);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+ #build h2{background-image:linear-gradient(135deg,#b1ef6f,#ff8c42,#ffef62)}
+}
+.actions a:first-child,.cta{background:linear-gradient(120deg,#b1ef6f,#ff9149);box-shadow:0 0 30px #ffc75320}
+.choices{display:grid;grid-template-columns:1.3fr 1.1fr 1fr;gap:14px;text-align:left}
+label{color:#ccc;font-size:14px}
+select{display:block;width:100%;margin-top:5px;color:white;background:#202021;border:1px solid #ffffff24;padding:12px 6px;border-radius:10px;font-size:16px}
+#steps a:not(.cta),details a{color:#b1ef6f;text-decoration:underline}
+#advice{color:#e2dba9}
+#steps p,ol{font-family:system-ui,Arial,sans-serif;text-align:left}
+details{overflow-wrap:anywhere}
+summary{font-weight:600;padding:6px 0}
+@media(prefers-reduced-motion:no-preference){
+ #scene:before{animation:drift 38s ease-in-out infinite alternate}
+ @keyframes drift{from{transform:translate(-6%,4%)}to{transform:translate(6%,-5%)}}
+ .slide{opacity:0;transform:translateX(6vw);transition:transform .65s,opacity .55s}
+ .slide:nth-child(even){transform:translateX(-6vw)}
+ .slide.visible,.slide:focus-within{opacity:1;transform:none}
+}
+@media(max-width:740px){
+ .choices{grid-template-columns:100%}
+ nav svg,nav a:last-child{display:none}
+ nav a{padding:10px 1.2vw;font-size:10px;letter-spacing:0}
+ section{width:94%;margin-bottom:12vh}
+ ol{padding-left:20px}
+ .cta{font-size:14px;padding:12px}
+ #mapButton{left:1%;font-size:12px}
+}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600;700;900&amp;display=swap">
 </head>
 <body>
+<div id="scene" aria-hidden="true"></div>
 <nav aria-label="Навигация">
 <svg viewBox="0 0 145 145" aria-hidden="true"><use href="#star"/></svg>
 <a href="#home" aria-current="location">Главная</a>
 <a href="#light">Функции</a>
-<a href="#build">Сборка IPA</a>
+<a href="#build">Скачать</a>
+<a href="#install">Установка</a>
 <a href="https://github.com/Kakkek53/BestClient-iOS">GitHub</a>
 </nav>
 <header id="home">
@@ -84,9 +127,10 @@ M402 23H500V45H468V91H434V45H402Z"/>
 </svg>
 </h1>
 <p>Экспериментальный порт BestClient&nbsp;Light<br>для iPhone и iPad</p>
-<div class="actions"><a href="#build">↓  Получить IPA</a><a href="#light">Возможности</a></div>
+<div class="actions"><a href="#build">↓  Получить IPA</a><a href="#install">Установка</a></div>
 </div>
 <a class="down" href="#light" aria-label="К возможностям">⌄</a>
+<button id="mapButton" aria-pressed="false" title="F6">Скрыть карту</button>
 </header>
 <main>
 <section id="light">
@@ -109,7 +153,7 @@ M402 23H500V45H468V91H434V45H402Z"/>
 <ol>
 <li>Войди в GitHub и открой <b>Build BestClient iOS (IPA)</b> во вкладке Actions.</li>
 <li>Выбери успешную сборку из <b>main</b>. В разделе <b>Artifacts</b> скачай архив с IPA и распакуй его.</li>
-<li>Перед установкой на iPhone или iPad подпиши IPA сертификатом, подходящим для твоего устройства.</li>
+<li>Если архив недоступен, проверь вход в GitHub и выбери более свежий запуск. Перейди к <a style="color:#b1ef6f" href="#install">инструкции по установке</a>.</li>
 </ol>
 <a class="cta" href="https://github.com/Kakkek53/BestClient-iOS/actions">Сборки на GitHub ↗</a>
 <details><summary>Как собрать на Mac самостоятельно?</summary>
@@ -120,6 +164,49 @@ git submodule update --init --recursive
 rustup target add aarch64-apple-ios
 bash scripts/ios/cmake_ios.sh device BestClient fun.bestclient.ios Release build-ios-device</code></pre>
 </details>
+</section>
+<section id="install">
+<h2>Установка на iPhone</h2>
+<p>Выбери модель и версию системы. Обе указаны в «Настройки → Основные → Об этом устройстве».</p>
+<div class="choices">
+<label>Устройство<select id="model">
+<option value="unknown">Выбрать модель</option>
+<option value="usb">iPhone 15 и новее</option>
+<option value="fourteen">iPhone 14, Plus, Pro, Pro Max</option>
+<option value="light">iPhone 11–13</option>
+<option value="light">iPhone XR, XS, XS Max</option>
+<option value="light">iPhone 8, 8 Plus, X</option>
+<option value="light">iPhone SE 2 / SE 3</option>
+<option value="legacy">iPhone 6s, 7 и версии Plus</option>
+<option value="legacy">iPhone SE 1</option>
+<option value="old">iPhone 6 / 6 Plus и старше</option>
+<option value="ipad">iPad</option>
+</select></label>
+<label>Система<select id="os">
+<option value="unknown">Версия iOS / iPadOS</option>
+<option value="modern">16 и новее</option>
+<option value="15">15.x</option>
+<option value="old">14 и ниже</option>
+</select></label>
+<label>Компьютер<select id="computer">
+<option value="win">Windows</option><option value="mac">macOS</option>
+</select></label>
+</div>
+<p id="advice" role="status">Базовая сборка рассчитана на iOS 15.0 и новее. Работа на конкретных моделях пока не подтверждена.</p>
+<div id="steps">
+<h3>Через AltStore Classic</h3>
+<ol>
+<li><b>Скачай <a href="#build">архив со сборкой</a>.</b> Распакуй ZIP. Сам файл .ipa оставь как есть и сохрани его в «Файлы» на устройстве через iCloud Drive или AirDrop с Mac.</li>
+<li><b>Подготовь компьютер.</b> <span id="setup"></span> Подключи разблокированное устройство кабелем для передачи данных. На устройстве подтверди доверие своему компьютеру. <span id="sync"></span></li>
+<li><b>Установи AltStore Classic.</b> Нажми значок AltServer <span id="tray"></span> → Install AltStore → имя устройства. Для подписи войди в аккаунт Apple в AltServer. Оставь программу запущенной.</li>
+<li><b>Подтверди свой профиль.</b> На устройстве открой «Настройки → Основные → VPN и управление устройством». Выбери свой аккаунт в разделе разработчика и подтверди доверие только своему профилю. <span id="dev"></span></li>
+<li><b>Установи BestClient.</b> Подключи оба устройства к одной сети Wi-Fi. В AltStore открой My Apps → «+», выбери .ipa и при запросе войди с тем же аккаунтом. Дождись появления BestClient в My Apps и открой его с экрана «Домой».</li>
+</ol>
+<p>С бесплатным аккаунтом Apple обновляй подпись до истечения 7 дней. Запусти AltServer в той же сети и нажми My Apps → Refresh All.</p>
+<a class="cta" id="manual" href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows">Инструкция AltStore</a>
+</div>
+<details><summary>AltServer не найден</summary>Подключи устройство кабелем, разблокируй его и проверь, видно ли оно в Finder или iTunes. Перезапусти AltServer, разреши AltStore доступ к локальной сети и повтори установку.</details>
+<details><summary>Игра закрывается при запуске</summary>Проверь срок подписи в My Apps и версию системы. Если проблема осталась, <a href="https://github.com/Kakkek53/BestClient-iOS/issues/new">сообщи об ошибке</a>. Укажи модель, версию системы, номер сборки и момент сбоя. Не прикладывай данные аккаунта.</details>
 </section>
 </main>
 <footer><a href="https://bestclient.fun/">BestClient ↗</a><a href="https://t.me/bestddnet">Telegram</a><a href="https://discord.gg/bestclient">Discord</a><a href="https://github.com/Kakkek53/BestClient-iOS/issues">Сообщить об ошибке</a></footer>
@@ -144,6 +231,62 @@ function highlight() {
 }
 addEventListener('scroll', highlight, {passive:true});
 highlight();
+const byId = id => document.getElementById(id);
+function guide() {
+  const model = byId('model').value;
+  const os = byId('os').value;
+  const mac = byId('computer').value === 'mac';
+  const impossible = (model === 'legacy' && os === 'modern') ||
+    (['usb','fourteen'].includes(model) && ['15','old'].includes(os));
+  const blocked = model === 'old' || os === 'old';
+  const cables = {
+    usb:'Для iPhone 15 и новее нужен кабель USB-C.',
+    fourteen:"Для iPhone 14 нужен кабель Lightning.",
+    light:'Для этой модели нужен кабель Lightning.',
+    legacy:'Нужен Lightning. Последняя ветка системы для этой модели — iOS 15. Проверь поддержку этой версии в AltStore Classic.',
+    ipad:'Проверь разъём iPad и выбери Lightning или USB-C.',
+    unknown:''
+  };
+  byId('steps').hidden = blocked || impossible;
+  byId('advice').textContent = impossible ? 'Эта версия iOS не выпускалась для выбранной модели. Проверь данные устройства.' :
+    model === 'old' ? 'Эти модели не поддерживают iOS 15. Базовую сборку установить нельзя.' :
+    blocked ? 'Нужна iOS или iPadOS 15.0 и новее. Проверь доступные обновления в «Настройки → Основные → Обновление ПО».' :
+    cables[model] + ' Базовая сборка требует iOS или iPadOS 15.0 и новее. Запуск на конкретной модели пока не подтверждён.';
+  byId('setup').innerHTML = mac ?
+    'Скачай <a href="https://altstore.io/">AltServer для Mac</a>, перенеси в «Программы» и запусти.' :
+    'Установи iTunes из Microsoft Store и <a href="https://altstore.io/">AltServer для Windows</a>. Запусти AltServer.';
+  byId('sync').textContent = mac ?
+    'В Finder выбери устройство, включи показ по Wi-Fi и нажми «Применить».' :
+    'В iTunes открой обзор устройства, включи синхронизацию по Wi-Fi и нажми «Применить».';
+  byId('tray').textContent = mac ? 'в строке меню Mac' : 'в трее Windows';
+  byId('dev').textContent = os === '15' || model === 'legacy' ?
+    'На iOS 15 отдельного переключателя режима разработчика нет.' :
+    'На версии 16 и новее для запуска приложения с личной подписью открой «Настройки → Конфиденциальность и безопасность → Режим разработчика». Включи его, перезагрузи устройство и подтверди включение. Этот режим снижает защиту устройства. Используй только доверенные сборки.';
+  byId('manual').href = 'https://faq.altstore.io/altstore-classic/how-to-install-altstore-' + (mac ? 'macos' : 'windows');
+  byId('manual').textContent = 'Гайд AltStore для ' + (mac ? 'Mac' : 'Windows') + ' ↗';
+}
+document.querySelectorAll('select').forEach(select => select.onchange = guide);
+guide();
+const scene = byId('scene');
+function toggleMap(){
+  const plain = scene.classList.toggle('plain');
+  byId('mapButton').setAttribute('aria-pressed',plain);
+  byId('mapButton').textContent = plain ? 'Показать карту' : 'Скрыть карту';
+}
+byId('mapButton').onclick = toggleMap;
+addEventListener('keydown',e=>{
+  if(e.key==='F6' && !e.repeat){e.preventDefault();toggleMap()}
+});
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+  const observer = new IntersectionObserver(entries=>{
+    for(const entry of entries) entry.target.classList.toggle('visible',entry.isIntersecting);
+  },{rootMargin:'40px'});
+  document.querySelectorAll('section').forEach(section=>{
+    section.classList.add('slide');
+    observer.observe(section);
+  });
+}
 </script>
 </body>
 </html>
+
