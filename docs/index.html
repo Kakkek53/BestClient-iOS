@@ -1,276 +1,149 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tater Client</title>
-    <meta name="description" content="Open source DDNet client with additional features" />
-    <meta name="keywords" content="ddnet, tclient, tater, tater client, t-client, ddrace network, ddracenetwork, ddnet client, ddnetclient">
-    <meta name="language" content="English">
-    <meta name="image" content="assets/logo-vert.png" />
-    <meta itemprop="name" content="Tater Client" />
-    <meta itemprop="description" content="Open source DDNet client with additional features" />
-    <meta itemprop="image" content="assets/logo-vert.png" />
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070708">
+<title>BestClient для iOS — DDNet на iPhone и iPad</title>
+<meta name="description" content="Экспериментальный порт BestClient Light для iPhone и iPad. Скриншоты клиента, сборки IPA и инструкции.">
+<link rel="icon" href="https://raw.githubusercontent.com/Kakkek53/BestClient-iOS/ios-website/BestClient-light-icon.png">
+<style>
+*{box-sizing:border-box}
+html{background:#070708;color:#fafafa;scroll-padding-top:95px}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:#ff8268}
+:focus-visible{outline:2px solid #ace28a;outline-offset:3px}
+nav,.actions,footer,.tabs{display:flex;align-items:center;justify-content:center;gap:12px}
+nav{position:fixed;z-index:5;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;gap:3px;padding:7px 12px;border:1px solid #ffffff24;background:linear-gradient(#ffffff0c,transparent 55%),#0d0d0ec9;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px #ffffff12,0 6px 25px #0005;border-radius:40px}
+nav a,.tabs button{padding:9px 16px;font:bold 11px/1.3 Arial;letter-spacing:1px;text-transform:uppercase;color:#b1afb4;border-radius:30px;border:1px solid transparent;background:transparent;cursor:pointer}
+[aria-current],button[aria-pressed=true]{color:white!important;background:linear-gradient(115deg,#a8db7433,#ff704022)!important;border-color:#e9db9955!important;box-shadow:0 0 16px #bde77214}
+nav svg{width:21px}
+header{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;text-align:center;padding:120px 15px 95px;isolation:isolate}
+header:before{content:"";position:absolute;top:0;left:0;bottom:0;right:0;z-index:-1;background:linear-gradient(#07070880,transparent 26%,transparent 65%,#070708),radial-gradient(ellipse,#060508fa 10%,#08070ad6 48%,#07070988),url(screenshots/minimap_full.png) center 44%/cover}
+h1{margin:auto;width:min(510px,89vw);filter:drop-shadow(0 0 25px #d6ef6126)}
+svg{display:block;width:100%}
+p,li,footer{color:#b4b3b9}
+header p{font-size:clamp(15px,2vw,19px);margin:24px auto 30px;text-wrap:balance}
+.actions a,.cta{border:1px solid #ffffff2b;padding:12px 23px;border-radius:30px;background:#19191bcc;font-weight:600;font-size:15px;display:inline-block}
+.actions a:first-child,.cta{color:#170d09;background:linear-gradient(110deg,#ff9164,#ff5c51);box-shadow:0 4px 30px #ff604522}
+.actions a:hover,.cta:hover{filter:brightness(1.16)}
+.down{position:absolute;bottom:4%;font-size:26px;color:#aaa;padding:10px 24px}
+section,footer{width:min(980px,90%);margin:auto}
+section{padding:60px 0 100px;text-align:center}
+h2{font-size:clamp(32px,5vw,58px);letter-spacing:-.045em;line-height:1.1;margin:0}
+h2 span{color:#ff7159}
+section>p{max-width:620px;margin:18px auto 30px;text-wrap:balance}
+.tabs{gap:2px;flex-wrap:wrap}
+figure{margin:24px auto 0}
+figure img{display:block;width:100%;height:min(55vw,490px);object-fit:contain;background:#101012;border-radius:18px;border:1px solid #ffffff18}
+figcaption{margin-top:14px;color:#c9c8ce}
+#build{border-top:1px solid #ffffff18}
+ol,details{text-align:left;max-width:690px;margin:30px auto}
+li{padding:6px}
+li::marker{color:#ff8567}
+b{color:white}
+details{border-block:1px solid #ffffff22;padding:17px 0}
+summary{cursor:pointer}
+pre{overflow:auto;background:#111114;padding:18px;border-radius:10px}
+footer{padding:30px 0;gap:24px;flex-wrap:wrap;border-top:1px solid #ffffff18;font-size:14px}
+@media(max-width:600px){
+nav{padding:6px;top:12px}nav svg{display:none}
+nav a,.tabs button{padding:11px 2vw;font-size:10px;letter-spacing:.3px}
+.actions{gap:0}.actions a+a{margin-left:10px}.actions a{padding:12px 12px;font-size:14px}
+footer{gap:14px}section{padding:36px 0 64px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:.2s}}
+</style>
 </head>
 <body>
-    <nav data-aos="fade-down" data-aos-duration="1000">
-        <div class="nav-content">
-            <div class="logo">T-CLIENT</div>
-            <div class="nav-links">
-                <a href="/faq">FAQ</a>
-                <span class="divider"></span>
-                <a href="#features">Features</a>
-                <span class="divider"></span>
-                <a href="#download">Download</a>
-                <span class="divider"></span>
-                <a href="https://discord.gg/BgPSapKRkZ" target="_blank" class="discord-link">
-                    Discord
-                    <img class="discord-icon" src="assets/discord.svg" alt="Discord">
-                </a>
-                <span class="divider"></span>
-                <a href="https://github.com/sjrc6/TaterClient-ddnet" target="_blank" class="discord-link">
-                    GitHub
-                    <img class="discord-icon" src="assets/github.svg" alt="GitHub">
-                </a>
-            </div>
-            <div class="donate-icon">
-                <a href="https://ko-fi.com/Totar" target="_blank" class="discord-link">
-                    Support
-                    <img src="assets/donate.png" alt="Donate icon">
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <main>
-        <header data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="250">
-
-            <picture>
-                <source media="(min-aspect-ratio: 1)" srcset="assets/TClient_Logo_Horizontal.svg">
-                <img src="assets/TClient_Logo_Vertical.svg" alt="T-Client Logo" class="hero-logo" id="heroLogo">
-            </picture>
-            <p class="hero-text">DDNet Client with extended features</p>
-            <div class="scroll-indicator">
-                <p>Scroll down to download</p>
-                <img src="assets/Arrow-down.svg" alt="Scroll down">
-            </div>
-        </header>
-
-        <section id="features" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
-            <h2>Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <img src="assets/features/fastinput.png" alt="Fast Inputs">
-                    <div class="feature-content">
-                        <h3>Fast Inputs</h3>
-                        <p>Reduces input delay by 20ms</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/outlines.png" alt="Outlines">
-                    <div class="feature-content">
-                        <h3>Outlines</h3>
-                        <p>Renders outlines around certain tiles to make your entities prettier</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/profiles.png" alt="Profiles">
-                    <div class="feature-content">
-                        <h3>Profiles</h3>
-                        <p>Save and load player settings, including skin, name, clan and others</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/bindwheel.png" alt="BindWheel">
-                    <div class="feature-content">
-                        <h3>Bind Wheel</h3>
-                        <p>Easily execute different binds from a single key</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/ftd.png" alt="Frozen Tee Display">
-                    <div class="feature-content">
-                        <h3>Frozen Tee Display</h3>
-                        <p>See all the frozen players on your team</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/antilatency.png" alt="Anti Latency Tools">
-                    <div class="feature-content">
-                        <h3>Anti Latency Tools</h3>
-                        <p>Settings to help mitigate ping for gores players</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/playerind.png" alt="Player Indicator">
-                    <div class="feature-content">
-                        <h3>Player Indicator</h3>
-                        <p>Track players around you without needing to zoom out<br>(does not work on pvp)</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/warlist.png" alt="War List">
-                    <div class="feature-content">
-                        <h3>War List</h3>
-                        <p>Easily manage your block wars or other player groups</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/antiping.png" alt="Improved Antiping Smoothing">
-                    <div class="feature-content">
-                        <h3>Improved Antiping Smoothing</h3>
-                        <p>Less jittery antiping</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/trails.png" alt="Tee Trails">
-                    <div class="feature-content">
-                        <h3>Tee Trails</h3>
-                        <p>Beautifully rendered trails</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/fonts.png" alt="Custom Fonts">
-                    <div class="feature-content">
-                        <h3>Custom Fonts</h3>
-                        <p>Change the font for the entire client</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <img src="assets/features/more.png" alt="Plus More">
-                    <div class="feature-content">
-                        <h3>Plus More</h3>
-                        <p>Over 20 other unique features not listed here</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="latest-release" data-aos="fade-up" data-aos-duration="750">
-            <div class="latest-release">
-                <h2>Latest Release</h2>
-                <div class="changelog-preview">
-                    <div class="release">
-                        <div class="release-header">
-                            <span class="release-version">Loading...</span>
-                            <span class="release-date"></span>
-                        </div>
-                        <div class="release-content">
-                            <p>Loading the latest release information...</p>
-                        </div>
-                    </div>
-                </div>
-                <a href="changelog/" class="changelog-btn">
-                    See Changelog
-                </a>
-            </div>
-        </section>
-
-        <section id="download" data-aos="fade-up" data-aos-duration="500">
-            <div class="download-buttons">
-                <div class="download-version">
-                    <a href="https://github.com/sjrc6/TaterClient-ddnet/releases/latest/download/TClient-windows.zip" target="_blank">
-                        <button class="download-btn win-download">
-                            <img src="assets/windows-icon.svg" alt="Download">
-                            <span>Download</span>
-                        </button>
-                    </a>
-                </div>
-                <div class="download-version">
-                    <a href="https://github.com/sjrc6/TaterClient-ddnet/releases/latest/download/TClient-macOS.dmg" target="_blank">
-                        <button class="mac-download">
-                            <img src="assets/macos-icon.svg" alt="Download">
-                            <span>Download</span>
-                        </button>
-                    </a>
-                </div>
-                <div class="download-version">
-                    <a href="https://github.com/sjrc6/TaterClient-ddnet/releases/latest/download/TClient-ubuntu.tar.xz" target="_blank">
-                        <button class="download-btn linux-download">
-                            <img src="assets/linux-icon.svg" alt="Download">
-                            <span>Download</span>
-                        </button>
-                    </a>
-                </div>
-                <div class="download-version">
-                    <a href="https://github.com/sjrc6/TaterClient-ddnet/releases/latest/download/TClient-android.apk" target="_blank">
-                        <button class="download-btn android-download">
-                            <img src="assets/android-icon.svg" alt="Download">
-                            <span>Download</span>
-                        </button>
-                    </a>
-                </div>
-            </div>
-            <p class="version">Latest: {version}</p>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content">
-            <p>2025 <a href="https://github.com/sjrc6/TaterClient-ddnet" target="_blank">TaterClient</a></p>
-            <span class="divider"></span>
-            <p>Website by <a href="https://github.com/noxygalaxy" target="_blank">@noxygalaxy</a></p>
-        </div>
-    </footer>
-
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="script.js"></script>
-    <script>
-      AOS.init();
-
-      const heroLogo = document.getElementById('heroLogo');
-
-      const sounds = [
-      'assets/sounds/tee_scream1.ogg',
-      'assets/sounds/tee_scream2.ogg'
-      ];
-
-      let clickCount = 0;
-
-      heroLogo.addEventListener('click', () => {
-        const soundToPlay = sounds[clickCount % 2];
-
-        const audio = new Audio(soundToPlay);
-        audio.volume = 0.5;
-        audio.play();
-
-        clickCount++;
-      });
-    </script>
-    <script>
-        async function fetchLatestRelease() {
-            try {
-                const response = await fetch('https://api.github.com/repos/sjrc6/TaterClient-ddnet/releases/latest');
-                if (!response.ok) throw new Error('Failed to fetch release');
-                const release = await response.json();
-                
-                const versionElem = document.querySelector('.changelog-preview .release-version');
-                const dateElem = document.querySelector('.changelog-preview .release-date');
-                const contentElem = document.querySelector('.changelog-preview .release-content');
-                
-                versionElem.textContent = release.name || 'Unnamed Release';
-                dateElem.textContent = new Date(release.published_at).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                });
-                contentElem.innerHTML = marked.parse(release.body || 'No description provided.');
-                
-            } catch (error) {
-                console.error('Error fetching latest release:', error);
-            }
-        }
-
-        marked.setOptions({
-            breaks: true,
-            gfm: true
-        });
-
-        fetchLatestRelease();
-    </script>
+<nav aria-label="Навигация">
+<svg viewBox="0 0 145 145" aria-hidden="true"><use href="#star"/></svg>
+<a href="#home" aria-current="location">Главная</a>
+<a href="#light">Функции</a>
+<a href="#build">Сборка IPA</a>
+<a href="https://github.com/Kakkek53/BestClient-iOS">GitHub</a>
+</nav>
+<header id="home">
+<div>
+<h1 aria-label="BestClient для iOS">
+<svg viewBox="0 0 530 155" aria-hidden="true">
+<defs>
+<linearGradient id="warm" x2=".65" y2="1"><stop stop-color="#83df89"/><stop offset=".35" stop-color="#acbf67"/><stop offset=".85" stop-color="#ff6341"/></linearGradient>
+<linearGradient id="red"><stop stop-color="#bdac5c"/><stop offset=".23" stop-color="#ff5837"/><stop offset="1" stop-color="#ff6964"/></linearGradient>
+</defs>
+<g fill="url(#red)" fill-rule="evenodd">
+<path d="M99 23H175Q201 23 201 40Q201 51 187 55Q205 58 205 71Q205 91 175 91H99ZM131 40V48H159Q168 48 168 44T159 40ZM131 65V74H161Q170 74 170 69T161 65Z
+M210 23H292V41H242V48H290V65H242V73H293V91H210Z
+M398 45H362Q361 39 347 39Q333 39 333 43C333 52 400 37 400 68Q400 93 349 93Q297 93 297 68H334Q334 75 350 75Q365 75 365 71C365 62 298 77 298 46Q298 21 348 21Q397 21 398 45Z
+M402 23H500V45H468V91H434V45H402Z"/>
+</g>
+<path id="star" fill="url(#warm)" d="M7 64Q0 54 13 51L55 50 82 16Q94 5 98 21L100 62 132 88Q144 101 127 104L85 105 58 137Q46 149 42 133L40 92Z"/>
+<text x="123" y="139" fill="#ff674d" font-family="Arial,sans-serif" font-size="54" letter-spacing="2">client</text>
+<text x="419" y="137" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="41">iOS</text>
+</svg>
+</h1>
+<p>Экспериментальный порт BestClient&nbsp;Light<br>для iPhone и iPad</p>
+<div class="actions"><a href="#build">↓  Получить IPA</a><a href="#light">Возможности</a></div>
+</div>
+<a class="down" href="#light" aria-label="К возможностям">⌄</a>
+</header>
+<main>
+<section id="light">
+<h2>Возможности <span>Light</span></h2>
+<p>Скриншоты из настольной версии BestClient Light. Совместимость этих функций с iOS ещё проверяется.</p>
+<div class="tabs" role="group" aria-label="Скриншоты">
+<button aria-pressed="true" data-image="minimap" data-caption="Мини-карта показывает положение игрока и прогресс на трассе.">Мини-карта</button>
+<button aria-pressed="false" data-image="minimap_full" data-caption="На полной карте видны игроки и отметки событий.">Вся карта</button>
+<button aria-pressed="false" data-image="visuals_2" data-caption="Настройки следа курсора, погоды и анимаций.">Графика</button>
+<button aria-pressed="false" data-image="tools_1" data-caption="Настройки мини-карты, оптимизации и счётчика статистики.">Инструменты</button>
+</div>
+<figure>
+<a href="screenshots/minimap.png"><img src="screenshots/minimap.png" alt="Мини-карта BestClient Light"></a>
+<figcaption aria-live="polite">Мини-карта показывает положение игрока и прогресс на трассе.</figcaption>
+</figure>
+</section>
+<section id="build">
+<h2>Как получить <span>IPA</span></h2>
+<p>Порт в разработке. Список совместимых устройств пока не подтверждён.</p>
+<ol>
+<li>Войди в GitHub и открой <b>Build BestClient iOS (IPA)</b> во вкладке Actions.</li>
+<li>Выбери успешную сборку из <b>main</b>. В разделе <b>Artifacts</b> скачай архив с IPA и распакуй его.</li>
+<li>Перед установкой на iPhone или iPad подпиши IPA сертификатом, подходящим для твоего устройства.</li>
+</ol>
+<a class="cta" href="https://github.com/Kakkek53/BestClient-iOS/actions">Сборки на GitHub ↗</a>
+<details><summary>Как собрать на Mac самостоятельно?</summary>
+<p>Установи Xcode, CMake и Rust с rustup. Затем выполни в терминале следующие команды.</p>
+<pre><code>git clone https://github.com/Kakkek53/BestClient-iOS.git
+cd BestClient-iOS
+git submodule update --init --recursive
+rustup target add aarch64-apple-ios
+bash scripts/ios/cmake_ios.sh device BestClient fun.bestclient.ios Release build-ios-device</code></pre>
+</details>
+</section>
+</main>
+<footer><a href="https://bestclient.fun/">BestClient ↗</a><a href="https://t.me/bestddnet">Telegram</a><a href="https://discord.gg/bestclient">Discord</a><a href="https://github.com/Kakkek53/BestClient-iOS/issues">Сообщить об ошибке</a></footer>
+<script>
+const buttons = document.querySelectorAll('.tabs button');
+const shot = document.querySelector('figure img');
+for (const button of buttons) {
+  button.onclick = () => {
+    for (const item of buttons) item.setAttribute('aria-pressed', item === button);
+    shot.parentElement.href = shot.src = 'screenshots/' + button.dataset.image + '.png';
+    shot.alt = button.textContent + ' BestClient Light';
+    document.querySelector('figcaption').textContent = button.dataset.caption;
+  };
+}
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
+function highlight() {
+  const active = links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .45).pop();
+  for (const link of links) {
+    if (link === active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', highlight, {passive:true});
+highlight();
+</script>
 </body>
 </html>
